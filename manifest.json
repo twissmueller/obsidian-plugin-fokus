@@ -1,0 +1,11 @@
+{
+	"id": "focus",
+	"name": "Fokus",
+	"version": "1.0.0",
+	"minAppVersion": "0.15.0",
+	"description": "Distraction-free focus mode that shows only your active note and hides all UI chrome.",
+	"author": "Tobias Wissmueller",
+	"authorUrl": "https://github.com/twissmueller",
+	"fundingUrl": "https://buymeacoffee.com/twissmueller",
+	"isDesktopOnly": false
+}

@@ -1,0 +1,194 @@
+/* ============================================================
+   Fokus Plugin Styles
+   A distraction-free focus mode for Obsidian
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   CSS Custom Properties (User-overridable)
+   ------------------------------------------------------------ */
+body.focus-mode {
+  /* Top padding - can be overridden by setting --fokus-top-padding */
+  --focus-top-padding: var(--fokus-top-padding, calc(env(safe-area-inset-top, 0px) + 28px));
+
+  /* Reset header heights for focus mode */
+  --header-height: 0px;
+  --tab-header-height: 0px;
+  --tab-container-header-height: 0px;
+  --sticky-header-height: 0px;
+}
+
+/* ------------------------------------------------------------
+   Hide UI Chrome (ribbons, status bar, sidebars, headers)
+   ------------------------------------------------------------ */
+body.focus-mode .workspace-ribbon,
+body.focus-mode .status-bar,
+body.focus-mode .sidebar-toggle-button,
+body.focus-mode .workspace-split.mod-left-split,
+body.focus-mode .workspace-split.mod-right-split,
+body.focus-mode .workspace-tab-header-container,
+body.focus-mode .view-header,
+body.focus-mode .workspace-tabs .mod-top .workspace-tab-header-container {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------
+   Tab/Leaf Visibility Control
+   ------------------------------------------------------------ */
+
+/* Hide non-active tabs/leaves */
+body.focus-mode .workspace-tabs .workspace-tab-container .workspace-leaf:not(.mod-active) {
+  display: none !important;
+}
+
+/* Hide tab groups that are not the focus host */
+body.focus-mode .workspace-tabs:not(.focus-host) {
+  display: none !important;
+}
+
+/* Collapse splits without the active leaf or focus host */
+body.focus-mode .workspace-split.mod-root > .workspace-split:not(:has(.workspace-leaf.mod-active)),
+body.focus-mode .workspace-split.mod-root > .workspace-split:not(:has(.focus-host)) {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------
+   Layout: Fullscreen Active Leaf
+   ------------------------------------------------------------ */
+
+/* Ensure workspace and active leaf fill available space */
+body.focus-mode .workspace,
+body.focus-mode .workspace .mod-root,
+body.focus-mode .workspace-split.mod-root,
+body.focus-mode .workspace-tabs,
+body.focus-mode .workspace-tab-container,
+body.focus-mode .workspace-leaf.mod-active,
+body.focus-mode .workspace-leaf-content {
+  height: 100% !important;
+  width: 100% !important;
+}
+
+/* Flex layout for vertical stretching */
+body.focus-mode .workspace,
+body.focus-mode .workspace .mod-root,
+body.focus-mode .workspace-split.mod-root,
+body.focus-mode .workspace-tabs,
+body.focus-mode .workspace-tab-container {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Expand split containing the active leaf */
+body.focus-mode .workspace-split.mod-root > .workspace-split:has(.workspace-leaf.mod-active) {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+}
+
+/* ------------------------------------------------------------
+   Reset Margins & Padding (remove gutters)
+   ------------------------------------------------------------ */
+
+/* Reset workspace containers */
+body.focus-mode .workspace,
+body.focus-mode .workspace .mod-root,
+body.focus-mode .workspace-split,
+body.focus-mode .workspace-tabs,
+body.focus-mode .workspace-tab-container {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Reset workspace-tabs header variables */
+body.focus-mode .workspace-tabs {
+  --header-height: 0px !important;
+  --tab-header-height: 0px !important;
+  --tab-container-header-height: 0px !important;
+  --sticky-header-height: 0px !important;
+}
+
+/* Reset tab container positioning */
+body.focus-mode .workspace-tabs .workspace-tab-container,
+body.focus-mode .mod-top .workspace-tab-container,
+body.focus-mode .workspace-tabs .mod-top .workspace-tab-container {
+  top: 0 !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Reset leaf content positioning */
+body.focus-mode .workspace-leaf-content,
+body.focus-mode .mod-top .workspace-leaf-content,
+body.focus-mode .workspace-tabs .mod-top .workspace-leaf-content {
+  top: 0 !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* ------------------------------------------------------------
+   View Content Styling (consolidated .view-content rules)
+   ------------------------------------------------------------ */
+body.focus-mode .view-content {
+  height: 100% !important;
+  width: 100% !important;
+  /* Horizontal padding removed, vertical padding for safe area */
+  padding: var(--focus-top-padding) 0 0 0 !important;
+  margin: 0 !important;
+  scroll-padding-top: var(--focus-top-padding) !important;
+  --sticky-header-height: 0px !important;
+  --header-height: 0px !important;
+}
+
+/* ------------------------------------------------------------
+   Editor/Reader View Resets
+   ------------------------------------------------------------ */
+
+/* Normalize markdown views */
+body.focus-mode .markdown-reading-view,
+body.focus-mode .markdown-source-view {
+  --sticky-header-height: 0px !important;
+  --header-height: 0px !important;
+  scroll-padding-top: 0 !important;
+}
+
+/* Reset CodeMirror editor containers */
+body.focus-mode .markdown-source-view .cm-editor,
+body.focus-mode .markdown-source-view .cm-scroller,
+body.focus-mode .markdown-source-view .cm-sizer {
+  top: 0 !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Reset reading view elements */
+body.focus-mode .markdown-reading-view .markdown-preview-view,
+body.focus-mode .markdown-reading-view .mod-header,
+body.focus-mode .markdown-reading-view .inline-title {
+  top: 0 !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* ------------------------------------------------------------
+   Inline Title Styling
+   ------------------------------------------------------------ */
+
+/* Left-align title text */
+body.focus-mode .markdown-reading-view .inline-title,
+body.focus-mode .markdown-source-view .inline-title {
+  text-align: left !important;
+}
+
+/* Readable line width: center-align title within readable column */
+body.focus-mode .markdown-reading-view.is-readable-line-width .inline-title,
+body.focus-mode .markdown-source-view.is-readable-line-width .inline-title {
+  display: block !important;
+  max-width: var(--file-line-width, var(--line-width, 700px)) !important;
+  width: 100%;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Prevent overflow on small screens */
+body.focus-mode .markdown-reading-view .inline-title,
+body.focus-mode .markdown-source-view .inline-title {
+  max-width: min(100%, var(--file-line-width, var(--line-width, 700px))) !important;
+}
