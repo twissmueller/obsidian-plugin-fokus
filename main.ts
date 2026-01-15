@@ -64,7 +64,7 @@ export default class FocusPlugin extends Plugin {
       id: 'focus-toggle',
       name: 'Fokus‑Modus umschalten',
       callback: () => this.toggleFocusMode(),
-      hotkeys: [{ modifiers: ['Mod', 'Shift'], key: 'f' }],
+      hotkeys: [{ modifiers: ['Ctrl', 'Mod'], key: '0' }],
     });
 
     // Allow Escape key to exit focus mode

@@ -8,7 +8,7 @@
 ## Features
 
 - **Full-Screen Focus Mode** - Hides all UI chrome (sidebars, ribbons, status bar, tabs) to show only your active note
-- **Keyboard Shortcuts** - Toggle with `Cmd/Ctrl+Shift+F` or exit with `Escape`
+- **Keyboard Shortcuts** - Toggle with `Ctrl+Cmd+0` or exit with `Escape`
 - **Readable Line Width Control** - Override Obsidian's line width setting independently in focus mode
 - **Configurable Top Padding** - Adjust the top margin to work with your system's titlebar
 - **Cross-Platform** - Works on desktop (Windows, macOS, Linux) and mobile
@@ -43,7 +43,7 @@
 ### Toggle Focus Mode
 
 - **Command Palette**: Open command palette (`Cmd/Ctrl+P`) and search for "Fokus-Modus umschalten"
-- **Keyboard Shortcut**: Press `Cmd/Ctrl+Shift+F` (default)
+- **Keyboard Shortcut**: Press `Ctrl+Cmd+0` (default)
 - **Exit**: Press `Escape` to exit focus mode
 
 ### What Gets Hidden
@@ -80,7 +80,7 @@ body {
 
 | Action | Shortcut |
 |--------|----------|
-| Toggle Focus Mode | `Cmd/Ctrl+Shift+F` |
+| Toggle Focus Mode | `Ctrl+Cmd+0` |
 | Exit Focus Mode | `Escape` |
 
 ## Compatibility
